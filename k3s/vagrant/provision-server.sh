@@ -3,6 +3,11 @@ set -euo pipefail
 
 SERVER_IP="$1"
 
+if ! command -v curl >/dev/null 2>&1; then
+  sudo apt-get update -qq
+  sudo apt-get install -y -qq curl
+fi
+
 if ! command -v k3s >/dev/null 2>&1; then
   curl -sfL https://get.k3s.io | sh -s - server \
     --node-ip="${SERVER_IP}" \

@@ -9,6 +9,11 @@ if [ -z "${TOKEN}" ]; then
   exit 1
 fi
 
+if ! command -v curl >/dev/null 2>&1; then
+  sudo apt-get update -qq
+  sudo apt-get install -y -qq curl
+fi
+
 if ! command -v k3s >/dev/null 2>&1; then
   curl -sfL https://get.k3s.io | K3S_URL="https://${SERVER_IP}:6443" K3S_TOKEN="${TOKEN}" sh -
 fi

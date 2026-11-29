@@ -14,6 +14,16 @@ yay -S --needed vagrant vagrant-libvirt
 
 Saia e entre de novo na sessão (ou `newgrp libvirt`) pra pegar o grupo novo.
 
+Se a VM não pegar IP, checar se o firewall (UFW) está bloqueando as bridges do libvirt:
+
+```bash
+sudo ufw allow in on virbr1
+sudo ufw allow in on virbr2
+sudo ufw route allow in on virbr1
+sudo ufw route allow in on virbr2
+sudo ufw reload
+```
+
 ## 1. Subir o cluster
 
 ```bash
