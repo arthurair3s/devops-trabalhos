@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+  namespace: hom
+data:
+  App__Name: one-map-interactive-api
+  App__Env: hom
+  App__Version: v1
+  Https__RedirectEnabled: "false"
