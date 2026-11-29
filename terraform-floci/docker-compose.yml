@@ -1,0 +1,17 @@
+services:
+  floci-gcp:
+    image: floci/floci-gcp:latest
+    ports:
+      - "4588:4588"
+    volumes:
+      - ./data:/app/data
+      # Habilita os serviços com data plane real em Docker (Compute Engine
+      # container-VMs e Cloud SQL).
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      FLOCI_GCP_HOSTNAME: floci-gcp
+      FLOCI_GCP_BASE_URL: http://floci-gcp:4588
+      FLOCI_GCP_STORAGE_MODE: hybrid
+      # Sem isso o Compute Engine fica em modo mock (não cria containers de
+      # verdade, não dá pra fazer SSH).
+      FLOCI_GCP_SERVICES_COMPUTE_MOCK: "false"

@@ -1,0 +1,7 @@
+project     = "onemap-floci"
+region      = "us-central1"
+environment = "hom"
+ssh_user    = "devops"
+db_name     = "onepiecemap"
+db_user     = "onemap"
+api_image   = "arthurair3s/one-map-interactive-api:v1"
