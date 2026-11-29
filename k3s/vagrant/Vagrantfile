@@ -1,0 +1,33 @@
+# -*- mode: ruby -*-
+
+NODES = [
+  { name: "k3s-server", role: "server", cpus: 2, memory: 2048, ip: "192.168.56.10" },
+  { name: "k3s-agent-1", role: "agent", cpus: 1, memory: 1024, ip: "192.168.56.11" },
+  { name: "k3s-agent-2", role: "agent", cpus: 1, memory: 1024, ip: "192.168.56.12" },
+]
+
+SERVER_IP = NODES.find { |n| n[:role] == "server" }[:ip]
+K3S_TOKEN = ENV["K3S_TOKEN"] || ""
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "generic/debian12"
+
+  NODES.each do |node|
+    config.vm.define node[:name] do |machine|
+      machine.vm.hostname = node[:name]
+
+      machine.vm.provider :libvirt do |lv|
+        lv.cpus = node[:cpus]
+        lv.memory = node[:memory]
+      end
+
+      machine.vm.network :private_network, ip: node[:ip]
+
+      if node[:role] == "server"
+        machine.vm.provision "shell", path: "provision-server.sh", args: [SERVER_IP]
+      else
+        machine.vm.provision "shell", path: "provision-agent.sh", args: [SERVER_IP, K3S_TOKEN]
+      end
+    end
+  end
+end
