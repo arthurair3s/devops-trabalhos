@@ -68,7 +68,7 @@ curl --resolve onemap.k3s.local:80:192.168.56.10 http://onemap.k3s.local/ready
 ```bash
 curl --resolve onemap.k3s.local:80:192.168.56.10 -X POST http://onemap.k3s.local/api/v1/islands \
   -H "Content-Type: application/json" \
-  -d '{"name":"Teste","description":"...","coordinateX":0,"coordinateY":0,"coordinateZ":0,"rotationY":0,"scale":1,"modelUrl":"x","thumbnailUrl":"x","isActive":true}'
+  -d '{"name":"Foosha Village","slug":"foosha-village","description":"...","coordinateX":0,"coordinateY":0,"coordinateZ":0,"rotationY":0,"scale":1,"modelUrl":"x","thumbnailUrl":"x","isActive":true}'
 
 kubectl delete pod -n one-map postgres-0
 kubectl wait --for=condition=ready pod/postgres-0 -n one-map --timeout=120s
