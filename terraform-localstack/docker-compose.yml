@@ -1,0 +1,14 @@
+services:
+  localstack:
+    # :latest passou a exigir LOCALSTACK_AUTH_TOKEN (conta, mesmo no plano
+    # gratuito) desde 23/03/2026. 4.14.0 é a última imagem community
+    # totalmente anônima, sem precisar de cadastro.
+    image: localstack/localstack:4.14.0
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: s3,dynamodb,ec2
+      DEBUG: 0
+    volumes:
+      - ./data:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
